@@ -1,0 +1,84 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Docker volumes & data
+postgres/data/
+nocodb/data/
+docker-volumes/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.iml
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build artifacts
+dist/
+build/
+.next/
+out/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+.jest_cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Backup files
+*.backup
+*.bak
+*.swp
+*~
+
+# Database backups (except schema templates)
+postgres/backups/*.sql
+postgres/backups/*.gz
+!postgres/backups/.gitkeep
+
+# SSL certificates (regenerate per environment)
+config/*.pem
+config/*.key
+config/*.cert
+config/*.crt
+
+# Docker build cache
+.docker/
+docker-buildkit/
+
+# Application specific
+nocodb-config.json
+*.session

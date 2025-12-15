@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  postgres:
+    container_name: nocodb-ats-postgres
+    image: postgres:14
+    environment:
+      POSTGRES_USER: nocodb_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me_in_production}
+      POSTGRES_DB: nocodb_ats_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres/data:/var/lib/postgresql/data
+      - ./postgres/init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nocodb_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ats-network
+    restart: unless-stopped
+
+  nocodb:
+    container_name: nocodb-ats
+    image: nocodb/nocodb:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      NC_DB: pg
+      NC_DB_HOST: postgres
+      NC_DB_PORT: 5432
+      NC_DB_USER: nocodb_user
+      NC_DB_PASSWORD: ${DB_PASSWORD:-change_me_in_production}
+      NC_DB_NAME: nocodb_ats_db
+      NC_PUBLIC_URL: http://localhost:8080
+      NC_INVITE_ONLY_SIGNUP: "false"
+    volumes:
+      - ./nocodb/data:/usr/app/data
+    networks:
+      - ats-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  ats-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  nocodb_data:
