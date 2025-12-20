@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m pip install:*)",
+      "Bash(python3 generate_report.py)",
+      "Bash(cat:*)",
+      "Bash(python3:*)",
+      "Bash(for dir in config models middleware migrations seeds tests)",
+      "Bash(do)",
+      "Bash(if [ -d \"/Users/macbook/MoblieApp/My Project/My Project/Applicant-Tracking-System---ATS/backend/src/$dir\" ])",
+      "Bash(then)",
+      "Bash(echo:*)",
+      "Bash(else)",
+      "Bash(fi)",
+      "Bash(done)"
+    ]
+  }
+}

@@ -1,180 +1,217 @@
-# Applicant Tracking System (ATS) - Level 1 MVP
+# Applicant Tracking System (ATS) - Level 2 with Automation ✨
 
-🚀 **Scalable, No-Code/Low-Code Recruitment Platform**
+🚀 **Scalable, Automated Recruitment Platform**
 
-Build an enterprise-grade ATS that grows with your organization. Start with Level 1 MVP, upgrade seamlessly to Level 2 (intermediate) and Level 3 (advanced) without major refactoring.
+Enterprise-grade ATS with full automation capabilities. Level 2 includes public application forms, automated email notifications, Slack integrations, and complete Docker deployment.
 
-## Quick Start (2 minutes)
+## Quick Start (5 minutes)
 
-### 1. Start Docker Services
+### 1. Configure Environment
 ```bash
-cd /home/noatnoat/ApplicantTrackingSystem
-cp .env.example .env
-# Edit .env and change DB_PASSWORD to something strong
-docker-compose up -d
+cd Applicant-Tracking-System---ATS
+
+# Edit .env with your credentials
+nano .env
+
+# Required configuration:
+# - DB_PASSWORD (database password)
+# - SENDGRID_API_KEY (get from sendgrid.com)
+# - SENDGRID_FROM_EMAIL (verified sender email)
+# - SLACK_WEBHOOK_URL (get from slack.com/apps)
 ```
 
-### 2. Access NocoDB
-Open your browser: **http://localhost:8080**
+### 2. Start All Services
+```bash
+# Start PostgreSQL, NocoDB, and Backend automation service
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+```
+
+### 3. Access NocoDB
+Open your browser: **http://localhost:8081**
 
 Create your admin account on first login.
 
-### 3. Create Database Tables
-Follow [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) to create:
-- Jobs
-- Candidates
-- Applications
-- Interview_Feedback
+### 4. Verify Services
+- **NocoDB UI**: http://localhost:8081
+- **Backend Health**: http://localhost:3001/health
+- **Sample data**: Automatically loaded!
 
-### 4. Create Views
-Use [docs/VIEWS_GUIDE.md](docs/VIEWS_GUIDE.md) to add:
-- Grid View (browse all records)
-- Kanban View (workflow visualization)
-- Form View (data entry)
-- Gallery View (visual browsing)
+### 5. Configure NocoDB (One-time Setup)
+1. Create public form for applicants (see [docs/LEVEL2_SETUP.md](docs/LEVEL2_SETUP.md))
+2. Configure webhooks for automation
+3. Share public form URL with applicants
+
+**📚 Full setup guide:** [docs/LEVEL2_SETUP.md](docs/LEVEL2_SETUP.md)
 
 ## 📋 Documentation Map
 
 | Document | Purpose |
 |----------|---------|
 | **[docs/README.md](docs/README.md)** | Full project overview & features |
-| **[docs/SETUP.md](docs/SETUP.md)** | Detailed installation guide |
+| **[docs/LEVEL2_SETUP.md](docs/LEVEL2_SETUP.md)** | ⭐ Complete Level 2 setup guide (START HERE) |
 | **[docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md)** | Table structures & field specifications |
+| **[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)** | Presentation script for demos |
+| **[docs/HR_USER_GUIDE.md](docs/HR_USER_GUIDE.md)** | User guide for HR staff |
+| **[docs/AUTOMATION_GUIDE.md](docs/AUTOMATION_GUIDE.md)** | Email & Slack automation reference |
 | **[docs/VIEWS_GUIDE.md](docs/VIEWS_GUIDE.md)** | Creating views in NocoDB |
-| **[docs/AUTOMATION_GUIDE.md](docs/AUTOMATION_GUIDE.md)** | Email & Slack automation (Level 2+) |
-| **[UPGRADE-GUIDE.md](docs/UPGRADE-GUIDE.md)** | Level 1 → 2 → 3 upgrade path *(coming soon)* |
-| **[DATABASE-MIGRATION-GUIDE.md](docs/DATABASE-MIGRATION-GUIDE.md)** | Schema evolution & migrations *(coming soon)* |
-| **[API-EXPANSION-GUIDE.md](docs/API-EXPANSION-GUIDE.md)** | Building REST API (Level 2+) *(coming soon)* |
-| **[SCALABILITY-CHECKLIST.md](docs/SCALABILITY-CHECKLIST.md)** | Performance optimization *(coming soon)* |
 
 ## 🏗️ Project Structure
 
 ```
-ApplicantTrackingSystem/
-├── docker-compose.yml          # PostgreSQL + NocoDB configuration
-├── .env                        # Environment variables (SECRET - don't commit)
-├── .env.example                # Environment template (for Git)
-├── .gitignore                  # Git ignore rules
+Applicant-Tracking-System---ATS/
+├── docker-compose.yml          # PostgreSQL + NocoDB + Backend services
+├── .env                        # Environment variables (configured)
 ├── README.md                   # This file
 │
-├── docs/                       # 📚 Documentation (10+ guides)
+├── docs/                       # 📚 Comprehensive Documentation
 │   ├── README.md              # Full project overview
-│   ├── SETUP.md               # Installation & configuration
+│   ├── LEVEL2_SETUP.md        # ⭐ Complete Level 2 setup guide
 │   ├── DATABASE_SCHEMA.md     # Table designs & relationships
-│   ├── VIEWS_GUIDE.md         # NocoDB views setup
-│   ├── AUTOMATION_GUIDE.md    # Email/Slack automation
-│   ├── UPGRADE-GUIDE.md       # Level 1→2→3 path (TODO)
-│   ├── DATABASE-MIGRATION-GUIDE.md
-│   ├── API-EXPANSION-GUIDE.md
-│   └── SCALABILITY-CHECKLIST.md
+│   ├── DEMO_SCRIPT.md         # Presentation & demo guide
+│   ├── HR_USER_GUIDE.md       # User guide for HR teams
+│   ├── AUTOMATION_GUIDE.md    # Email/Slack automation reference
+│   └── VIEWS_GUIDE.md         # NocoDB views setup
 │
-├── config/                     # Configuration files
-│   ├── nginx.conf             # Reverse proxy (Level 2+)
-│   └── backup.sh              # Database backup script
-│
-├── postgres/                   # PostgreSQL data
+├── postgres/                   # PostgreSQL database
 │   ├── data/                  # Database files (auto-created)
-│   └── init-scripts/          # Initialization SQL
+│   └── init-scripts/          # Initialization & sample data
+│       ├── 01-init.sql        # Database schema
+│       └── 02-sample-data.sql # Sample data (25 candidates, 40 applications)
 │
-├── nocodb/                     # NocoDB configuration
-│   └── data/                  # NocoDB data (auto-created)
+├── nocodb/                     # NocoDB data
+│   └── data/                  # NocoDB configuration (auto-created)
 │
-├── backend/                    # Node.js API (Level 2+)
-│   ├── src/                   # Source code (TODO)
-│   ├── package.json           # Dependencies (TODO)
-│   └── .env.example
-│
-└── frontend/                   # React UI (Level 2+)
-    ├── src/                   # Source code (TODO)
-    ├── package.json           # Dependencies (TODO)
-    └── .env.example
+└── backend/                    # Node.js Automation Service ✅
+    ├── Dockerfile             # Backend container definition
+    ├── package.json           # Node.js dependencies
+    └── src/
+        ├── index.js           # Express server entry point
+        ├── controllers/
+        │   └── webhooks.js    # Webhook processing logic
+        ├── routes/
+        │   └── webhooks.js    # API routes
+        └── services/
+            ├── email.js       # SendGrid email service
+            └── slack.js       # Slack notifications
 ```
 
-## 🎯 Feature Levels
+## 🎯 Level 2 Features (Implemented ✅)
 
-### Level 1: MVP (Current)
-✅ **Done:**
-- NocoDB interface for data management
-- PostgreSQL database setup
-- 4 core tables (Jobs, Candidates, Applications, Interview_Feedback)
-- Multiple views (Grid, Kanban, Form, Gallery)
-- Role-based field permissions
+### Core Features
+✅ **Public Application Form**
+- NocoDB built-in form builder (no custom frontend needed)
+- File upload for resumes
+- Mobile-responsive design
+- Customizable branding
 
-📚 **Documentation:**
-- Comprehensive setup guides
-- Database schema documentation
-- Views configuration guide
-- Automation setup for Level 2+
+✅ **Automated Email Notifications (SendGrid)**
+- Application confirmation emails
+- Interview scheduling emails
+- Offer letter emails
+- Status update notifications
+- Professional HTML templates
 
-### Level 2: Intermediate (Ready for Implementation)
-📅 **Backend:**
-- REST API (Node.js + Express)
-- Authentication (JWT)
-- Role-based access control (RBAC)
-- Email notifications (SendGrid)
-- Slack integrations
+✅ **Slack Team Notifications**
+- New application alerts
+- Status change updates
+- Interview scheduled notifications
+- Offer extended celebrations
+- Hiring announcements
 
-📅 **Frontend:**
+✅ **Backend Automation Service**
+- Node.js + Express API
+- Webhook processing from NocoDB
+- SendGrid integration
+- Slack webhook integration
+- Health check endpoints
+- Docker containerized
+
+✅ **Complete Docker Setup**
+- PostgreSQL database
+- NocoDB interface
+- Backend automation service
+- Network-isolated containers
+- Health checks for all services
+
+✅ **Sample Data Included**
+- 8 job postings across departments
+- 25 diverse candidate profiles
+- 40 applications at various stages
+- 20 interview feedback records
+
+### What's NOT Included (Optional Level 3)
+🔜 **AI Features** (not required for most use cases):
+- Resume parsing with AI
+- Candidate skill matching
+- Automated screening
+
+🔜 **Custom Frontend** (NocoDB provides UI):
 - React dashboard
-- Advanced filtering & search
-- Application pipeline visualization
-- Candidate management interface
+- Custom visualizations
 
-### Level 3: Advanced (Ready for Planning)
-🔜 **AI & Automation:**
-- Resume parsing & skill extraction
-- AI-powered candidate matching
-- Automated workflow orchestration
-- Video interview integration
-
-🔜 **Scale & Performance:**
-- S3 document storage
-- Full-text search
-- Advanced analytics & reporting
-- Audit logging & compliance
+**Note:** Level 2 provides full functionality for most recruitment needs!
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Docker & Docker Compose
-- Web browser
-- 1GB available disk space
+- **Docker Desktop** (v20.10+)
+- **Docker Compose** (v2.0+)
+- **Web browser** (Chrome, Firefox, Safari)
+- **Email** for SendGrid account (free tier: 100 emails/day)
+- **Slack workspace** (free tier available)
 
-### Step-by-Step
+### Step-by-Step Setup
 
-1. **Clone or download** this project
+**⏱️ Total time: 15-20 minutes**
+
+1. **Get API Keys** (can do in parallel):
+   - **SendGrid**: Sign up at [sendgrid.com](https://sendgrid.com) → Create API key
+   - **Slack**: Go to [api.slack.com/apps](https://api.slack.com/apps) → Create app → Add webhook
+
+2. **Configure environment**
    ```bash
-   cd /path/to/ApplicantTrackingSystem
+   cd Applicant-Tracking-System---ATS
+   nano .env
    ```
 
-2. **Setup environment**
-   ```bash
-   cp .env.example .env
-   # Edit .env - change DB_PASSWORD to strong password
-   nano .env  # or use your editor
+   Update these values:
+   ```env
+   DB_PASSWORD=your_secure_password_here
+   SENDGRID_API_KEY=SG.your_actual_api_key_here
+   SENDGRID_FROM_EMAIL=verified-email@yourdomain.com
+   SLACK_WEBHOOK_URL=https://hooks.slack.com/services/YOUR/ACTUAL/URL
    ```
 
-3. **Start services**
+3. **Start all services**
    ```bash
    docker-compose up -d
+
+   # Wait for services to start (30-60 seconds)
+   docker-compose logs -f backend
    ```
 
-4. **Wait for services** (30 seconds)
-   ```bash
-   docker-compose ps
-   # Both postgres and nocodb should show "Up" status
-   ```
+4. **Access NocoDB**
+   - Open http://localhost:8081
+   - Create admin account (first login)
+   - Database already connected with sample data!
 
-5. **Access NocoDB**
-   ```
-   http://localhost:8080
-   ```
+5. **Configure NocoDB** (one-time setup):
+   - Create public application form
+   - Set up webhooks for automation
 
-6. **Create admin account** on first login
+   **📖 Follow:** [docs/LEVEL2_SETUP.md](docs/LEVEL2_SETUP.md) for detailed steps
 
-7. **Follow DATABASE_SCHEMA.md** to create tables
+6. **Test the system**
+   - Submit test application via public form
+   - Check email inbox for confirmation
+   - Check Slack channel for notification
 
-8. **Follow VIEWS_GUIDE.md** to create views
+   **📖 See:** [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) for full test flow
+
+**🎉 Done!** Your ATS is ready for production use.
 
 ## 🔐 Security
 
@@ -189,7 +226,23 @@ ApplicantTrackingSystem/
 
 ### View logs
 ```bash
+# All services
 docker-compose logs -f
+
+# Backend only
+docker-compose logs -f backend
+
+# Last 100 lines
+docker-compose logs --tail=100 backend
+```
+
+### Restart services
+```bash
+# Restart all
+docker-compose restart
+
+# Restart backend only (after env changes)
+docker-compose restart backend
 ```
 
 ### Stop services
@@ -197,20 +250,46 @@ docker-compose logs -f
 docker-compose down
 ```
 
+### Health checks
+```bash
+# Backend health
+curl http://localhost:3001/health
+
+# NocoDB health
+curl http://localhost:8081/health
+```
+
 ### Access PostgreSQL
 ```bash
 docker-compose exec postgres psql -U nocodb_user -d nocodb_ats_db
 ```
 
+### Backup database
+```bash
+docker-compose exec postgres pg_dump -U nocodb_user -d nocodb_ats_db > backup_$(date +%Y%m%d).sql
+```
+
+### Restore database
+```bash
+cat backup_20251215.sql | docker-compose exec -T postgres psql -U nocodb_user -d nocodb_ats_db
+```
+
 ### Reset database (⚠️ loses all data)
 ```bash
 docker-compose down -v
+rm -rf postgres/data nocodb/data
 docker-compose up -d
 ```
 
-### Backup database
+### Test integrations
 ```bash
-docker-compose exec postgres pg_dump -U nocodb_user -d nocodb_ats_db > backup.sql
+# Test email
+curl -X POST http://localhost:3001/api/test/email \
+  -H "Content-Type: application/json" \
+  -d '{"email": "your-email@example.com"}'
+
+# Test Slack
+curl -X POST http://localhost:3001/api/test/slack
 ```
 
 ## 📖 Learn More
@@ -221,36 +300,110 @@ docker-compose exec postgres pg_dump -U nocodb_user -d nocodb_ats_db > backup.sq
 
 ## 🎓 Next Steps
 
-1. **Read [docs/SETUP.md](docs/SETUP.md)** - Detailed installation
-2. **Read [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md)** - Database design
-3. **Follow [docs/VIEWS_GUIDE.md](docs/VIEWS_GUIDE.md)** - Create views
-4. **Check [docs/AUTOMATION_GUIDE.md](docs/AUTOMATION_GUIDE.md)** - For Level 2+ planning
-5. **Review implementation plan** in `/home/noatnoat/.claude/plans/humming-crunching-pony.md`
+### For First-Time Users
+1. **📖 Read [docs/LEVEL2_SETUP.md](docs/LEVEL2_SETUP.md)** - Complete setup guide
+2. **🎬 Follow [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)** - Test full workflow
+3. **👥 Read [docs/HR_USER_GUIDE.md](docs/HR_USER_GUIDE.md)** - HR team training
+
+### For Developers
+1. **📋 Review [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md)** - Database structure
+2. **⚙️ Check [backend/src/](backend/src/)** - Backend code
+3. **🔗 See [docs/AUTOMATION_GUIDE.md](docs/AUTOMATION_GUIDE.md)** - Integration details
+
+### For Presentations
+1. **🎯 Use [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)** - 15-minute demo
+2. **📊 Show sample data** - Pre-loaded in database
+3. **💼 Share [docs/HR_USER_GUIDE.md](docs/HR_USER_GUIDE.md)** - User documentation
 
 ## 🐛 Troubleshooting
 
-### NocoDB won't start
+### Emails not sending
+**Check 1:** Verify SendGrid API key
 ```bash
-# Check logs
-docker-compose logs nocodb
+docker-compose logs backend | grep -i sendgrid
+```
 
-# Wait a bit longer and restart
+**Check 2:** Verify sender email is verified in SendGrid dashboard
+
+**Check 3:** Restart backend after .env changes
+```bash
+docker-compose restart backend
+```
+
+### Slack notifications not working
+**Check:** Webhook URL in .env is correct
+```bash
+# Test manually
+curl -X POST "${SLACK_WEBHOOK_URL}" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Test from ATS"}'
+```
+
+### Webhook not triggering
+**Check 1:** Webhook URL in NocoDB uses `http://backend:3001` (not localhost)
+
+**Check 2:** Webhook is toggled to "Active" in NocoDB
+
+**Check 3:** Backend service is running
+```bash
+docker-compose ps backend
+```
+
+### "Connection to a private network IP is blocked"
+**Issue:** NocoDB blocks webhook calls to private IPs by default
+
+**Solution:** Add this to docker-compose.yml under `nocodb` service:
+```yaml
+environment:
+  NC_ALLOW_LOCAL_HOOKS: "true"
+```
+
+Then restart:
+```bash
 docker-compose restart nocodb
 ```
 
-### Port already in use
-Edit `docker-compose.yml` and change port numbers:
-```yaml
-postgres:
-  ports:
-    - "5433:5432"  # Changed from 5432
+### "Missing candidate email or name"
+**Issue:** Backend cannot parse webhook data from NocoDB
 
-nocodb:
-  ports:
-    - "8081:8080"  # Changed from 8080
+**Check logs:**
+```bash
+docker-compose logs backend --tail=50
 ```
 
-For more help, see **[docs/SETUP.md](docs/SETUP.md) → Troubleshooting section**
+**If you see:** `⚠️ Missing candidate email or name, skipping notifications`
+
+**Solution:** Update [backend/src/controllers/webhooks.js:75-76](backend/src/controllers/webhooks.js#L75-L76):
+```javascript
+// OLD (incorrect):
+const records = Array.isArray(data) ? data : [data];
+
+// NEW (correct):
+const records = data.rows || (Array.isArray(data) ? data : [data]);
+```
+
+Then restart backend:
+```bash
+docker-compose restart backend
+```
+
+**📚 Full troubleshooting guide:** [docs/MY_SETUP_VALUES.md](docs/MY_SETUP_VALUES.md#troubleshooting)
+curl http://localhost:3001/health
+```
+
+### Port already in use
+**Note:** NocoDB uses port 8081 (not 8080) to avoid conflicts.
+
+If still conflicts:
+```bash
+# Check what's using the port
+lsof -i :8081
+
+# Edit docker-compose.yml to use different port
+```
+
+### Complete troubleshooting guide
+See **[docs/LEVEL2_SETUP.md](docs/LEVEL2_SETUP.md) → Troubleshooting section** for detailed solutions
 
 ## 📄 License
 
@@ -266,8 +419,41 @@ For detailed guides on specific topics, refer to the documentation in the `docs/
 
 ---
 
-**Current Version:** Level 1 MVP
-**Last Updated:** 2025-12-01
-**Status:** Ready for Level 1 implementation
+## 💰 Cost Breakdown (Free Tier)
 
-Made with ❤️ by the ATS Team
+| Service | Free Tier | Cost After Free Tier |
+|---------|-----------|---------------------|
+| **SendGrid** | 100 emails/day | $19.95/mo for 50k emails |
+| **Slack** | Unlimited messages | Free forever |
+| **NocoDB** | Open source | Free forever |
+| **PostgreSQL** | Open source | Free forever |
+| **Hosting** | Local development | $5-20/mo for VPS |
+
+**Total monthly cost:** $0 (free tier) to $20/mo (with hosting)
+
+---
+
+## 🏆 Why This ATS?
+
+### vs. Lever / Greenhouse ($$$)
+- ✅ **Cost**: Free vs $6,000+/year
+- ✅ **Customization**: Full control vs vendor lock-in
+- ✅ **Data ownership**: Your database vs their servers
+
+### vs. Excel Spreadsheets
+- ✅ **Automation**: Emails sent automatically vs manual copy-paste
+- ✅ **Collaboration**: Real-time updates vs version conflicts
+- ✅ **Scalability**: Handles 1000s of applications vs slow performance
+
+### vs. Airtable
+- ✅ **Cost**: Free vs $20/user/month
+- ✅ **Privacy**: Self-hosted vs cloud-only
+- ✅ **Features**: Equivalent functionality
+
+---
+
+**Current Version:** Level 2 - Automated Recruitment Platform
+**Last Updated:** 2025-12-15
+**Status:** Production-ready ✅
+
+Built with modern tools: NocoDB • PostgreSQL • Node.js • SendGrid • Slack • Docker
